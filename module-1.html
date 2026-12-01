@@ -92,6 +92,7 @@
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 12px;
+    align-items: start;
     padding: 14px 0;
     border-top: 1px solid #262218;
   }
@@ -376,8 +377,11 @@ function paint() {
   const quizDone = data.quiz && data.quiz.pass ? 1 : 0;
   const pct = Math.round(((hours / 3) * 0.7 + quizDone * 0.3) * 100);
   document.getElementById("bar").style.width = pct + "%";
-  const best = data.quiz && typeof data.quiz.pct === "number" ? " Last quiz: " + data.quiz.pct + "%." : "";
-  document.getElementById("hours").textContent = "Hours marked done: " + hours + " of 3." + best;
+  const q = data.quiz || {};
+  let extra = "";
+  if (typeof q.last === "number") extra += " Latest quiz: " + q.last + "%.";
+  if (typeof q.pct === "number") extra += " Best: " + q.pct + "%.";
+  document.getElementById("hours").textContent = "Hours marked done: " + hours + " of 3." + extra;
   if (data.practicum) document.getElementById("pract").value = data.practicum;
 }
 async function sha(text) {
