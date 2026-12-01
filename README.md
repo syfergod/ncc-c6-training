@@ -7,4 +7,4 @@ Public pages for Maecel's Compound 6 training. No sign-in.
 
 Pass mark is 80%. The answer key is not in this repo.
 
-Staff pages cover HQ business only: NCC, Livingsmith, and HX operations. Tools, agents, and troubleshooting for that work stay. Personal topics stay out. Checks and quiz scores save in the browser on one device only.
+Staff pages cover HQ business only: NCC, Livingsmith, and HX operations. Tools, agents, and troubleshooting for that work stay. Personal topics stay out. Checks, quiz scores, practicums, and questions post to Peter Drucker on their own. Replies for that browser show on the page. The same device also keeps your place in the course.
