@@ -3,6 +3,8 @@
 Public pages for Maecel's Compound 6 training. No sign-in.
 
 - Module 1 (lesson and graded quiz): `module-1.html`
-- Dashboard: `index.html` (added after Module 1)
+- Dashboard: `index.html`
 
 Pass mark is 80%. The answer key is not in this repo.
+
+Staff pages cover HQ business only: NCC, Livingsmith, and Household-X operations. Tools, agents, and troubleshooting for that work stay. Personal topics stay out.
