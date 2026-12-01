@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HQ Training Dashboard · National Co-Living Conference</title>
+<style>
+  :root {
+    --bg: #070707;
+    --card: #121212;
+    --line: #2a2418;
+    --gold: #e4c16a;
+    --gold2: #b8903a;
+    --ink: #f6f3ea;
+    --muted: #b7b1a4;
+    --ok: #9dcea8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 480px at 90% -10%, rgba(228,193,106,.14), transparent 50%),
+      var(--bg);
+    color: var(--ink);
+    font: 17px/1.5 "Segoe UI", system-ui, sans-serif;
+  }
+  a { color: inherit; }
+  header, main, footer { width: min(1040px, calc(100% - 32px)); margin: 0 auto; }
+  header { padding: 28px 0 10px; }
+  .brand { letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-size: 12px; font-weight: 700; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(36px, 6vw, 60px); line-height: 1.02; margin: 10px 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  .rule { border: 1px solid var(--line); background: #100e0a; color: var(--gold); border-radius: 12px; padding: 12px 14px; }
+  .progress {
+    margin: 18px 0;
+    background: #121212;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .bar { height: 10px; background: #221f1a; border-radius: 99px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold2), var(--gold)); }
+  .hours { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  article {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 190px;
+  }
+  article.live { border-color: var(--gold2); }
+  .kicker { color: var(--gold); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  h2 { font-size: 20px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+  p { margin: 0; color: var(--muted); }
+  .status { font-size: 13px; color: var(--ok); }
+  article:not(.live) .status { color: var(--muted); }
+  .btn {
+    margin-top: auto;
+    text-align: center;
+    text-decoration: none;
+    background: var(--gold);
+    color: #1a1408;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .btn.locked { background: transparent; color: var(--muted); border: 1px solid #3a3428; pointer-events: none; }
+  footer { color: var(--muted); font-size: 14px; padding: 18px 0 40px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">National Co-Living Conference</div>
+  <h1>HQ training dashboard.</h1>
+  <p class="sub">Welcome, Maecel. Coach: Peter Drucker (C6 SI agent). 9 modules, about 30 hours. Pass mark 80%.</p>
+  <p class="rule">HQ work always comes first. Train when you have no HQ work waiting.</p>
+</header>
+<main>
+  <div class="progress">
+    <strong>Your progress</strong>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    <p class="hours" id="hours">Module 1 is ready. The rest unlock as each one is finished.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>
+  Questions? Message Peter Drucker in the HQ: Head-Quarters Staff chat. No sign-in on these pages.
+</footer>
+<script>
+const MODULES = [
+  ["1", "What Compound 6 is", "3", "Agents, twins, teams, receipts, and your role.", "module-1.html", "Ready. Start here."],
+  ["2", "How AI models work", "4", "Claude basics, strengths, and limits.", "", "Coming next."],
+  ["3", "Talking to C6 well", "3", "Clear asks, rules, and channels.", "", "Locked."],
+  ["4", "Tools and connectors", "4", "Gmail, Drive, Asana, and the rest.", "", "Locked."],
+  ["5", "Software, subscriptions, accounts", "3", "What we pay for, and how logins stay safe.", "", "Locked."],
+  ["6", "Strengths, limits, weaknesses", "3", "Where Compound 6 is strong, and where it breaks.", "", "Locked."],
+  ["7", "Spotting breakage", "4", "What broken looks like in HQ work.", "", "Locked."],
+  ["8", "Safe repairs and escalation", "3", "What you can fix, and when to call it in.", "", "Locked."],
+  ["9", "Final test", "3", "40 questions and 3 scenarios. 80% to pass.", "", "Locked until the modules are done."]
+];
+const grid = document.getElementById("grid");
+MODULES.forEach(function (m) {
+  const live = !!m[4];
+  const card = document.createElement("article");
+  if (live) card.className = "live";
+  card.innerHTML =
+    '<div class="kicker">Module ' + m[0] + " · " + m[2] + " hours</div>" +
+    "<h2>" + m[1] + "</h2>" +
+    "<p>" + m[3] + "</p>" +
+    '<div class="status" id="st' + m[0] + '">' + m[5] + "</div>" +
+    (live
+      ? '<a class="btn" href="' + m[4] + '">Start</a>'
+      : '<span class="btn locked">Not open yet</span>');
+  grid.appendChild(card);
+});
+try {
+  const data = JSON.parse(localStorage.getItem("ncc-c6-m1") || "{}");
+  const lessons = data.lessons || {};
+  const hoursMap = { l1: 1, l2: 0.5, l3: 0.5, l4: 0.5, l5: 0.5 };
+  let hours = 0;
+  Object.keys(hoursMap).forEach(function (k) { if (lessons[k]) hours += hoursMap[k]; });
+  const quiz = data.quiz || {};
+  const doneMods = quiz.pass ? 1 : 0;
+  const pct = Math.round((doneMods / 9) * 100);
+  document.getElementById("bar").style.width = Math.max(pct, hours ? 8 : 0) + "%";
+  let line = "Hours you have checked off in Module 1: " + hours + " of 3. Overall modules passed: " + doneMods + " of 9.";
+  if (typeof quiz.last === "number") line += " Latest Module 1 quiz: " + quiz.last + "%.";
+  document.getElementById("hours").textContent = line;
+  if (quiz.pass) document.getElementById("st1").textContent = "Quiz passed. You can review it any time.";
+} catch (e) {}
+</script>
+</body>
+</html>
