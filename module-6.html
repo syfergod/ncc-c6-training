@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6 · Strengths, limits and weaknesses</title>
+<style>
+  :root {
+    --bg: #070707;
+    --card: #121212;
+    --card2: #181818;
+    --line: #2a2418;
+    --gold: #e4c16a;
+    --gold2: #b8903a;
+    --ink: #f6f3ea;
+    --muted: #b7b1a4;
+    --ok: #9dcea8;
+    --bad: #e7a3a3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, rgba(228,193,106,.16), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 "Segoe UI", system-ui, sans-serif;
+  }
+  a { color: var(--gold); }
+  header, main, footer { width: min(920px, calc(100% - 32px)); margin: 0 auto; }
+  header { padding: 28px 0 8px; }
+  .brand {
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.05;
+    margin: 10px 0 8px;
+  }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .rule {
+    border: 1px solid var(--line);
+    background: #100e0a;
+    color: var(--gold);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 0 0 22px;
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .pill {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .bar {
+    height: 8px;
+    background: #221f1a;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 8px 0 4px;
+  }
+  .bar > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--gold2), var(--gold));
+  }
+  .hours { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 18px 8px;
+    margin: 0 0 16px;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: 28px;
+    margin: 0 0 8px;
+  }
+  .lesson {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 14px 0;
+    border-top: 1px solid #262218;
+  }
+  .lesson h3 { margin: 0 0 4px; font-size: 18px; }
+  .lesson p { margin: 0; color: var(--muted); }
+  .tag { color: var(--gold); font-size: 13px; letter-spacing: .04em; }
+  label.check { display: flex; gap: 8px; align-items: center; margin-top: 8px; color: var(--ink); font-size: 14px; }
+  button, .btn {
+    appearance: none;
+    border: 0;
+    background: var(--gold);
+    color: #1a1408;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  button.ghost, a.ghost {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold2);
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 14px 0;
+    border-top: 1px solid #262218;
+  }
+  legend { font-weight: 650; padding: 0; margin-bottom: 8px; }
+  .opt {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--card2);
+    border: 1px solid #2c291f;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    cursor: pointer;
+  }
+  .opt:has(input:checked) { border-color: var(--gold); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 16px; }
+  #result, #pract-note, #ask-note {
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 0 0 16px;
+    display: none;
+  }
+  #result.pass, #pract-note.pass, #ask-note.pass { display: block; background: #122016; color: var(--ok); }
+  #result.fail, #result.need, #pract-note.need, #ask-note.need { display: block; background: #241616; color: var(--bad); }
+  #ask-list article { border-top: 1px solid #262218; padding: 10px 0; }
+  #ask-list p { margin: 4px 0; color: var(--ink); }
+  #sync-note { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  textarea {
+    width: 100%;
+    min-height: 140px;
+    border-radius: 12px;
+    border: 1px solid #2c291f;
+    background: #0e0e0e;
+    color: var(--ink);
+    padding: 12px;
+    font: 16px/1.45 inherit;
+  }
+  footer { color: var(--muted); font-size: 14px; padding: 8px 0 40px; }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    section { padding: 14px 14px 4px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">National Co-Living Conference · HQ training · <a href="index.html">Dashboard</a></div>
+  <h1>Module 6. Strengths, limits and weaknesses.</h1>
+  <p class="sub">Coach: Peter Drucker. About 3 hours. Pass mark 80%. Retakes are fine.</p>
+  <p class="rule">HQ work always comes first. Do this when you do not have HQ work waiting.</p>
+  <div class="meta">
+    <span class="pill">Lesson</span>
+    <span class="pill">Graded quiz, 10 questions</span>
+    <span class="pill">Practicum, send it on this page</span>
+  </div>
+  <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+  <p class="hours" id="hours">Hours marked done: 0 of 3</p>
+  <p id="sync-note"></p>
+</header>
+<main>
+  <section>
+    <h2>Lessons</h2>
+    <p class="sub">Read each one. Check it off when you finish. The check goes to Peter Drucker on its own. It also stays on this device.</p>
+
+        <article class="lesson">
+      <input type="checkbox" id="l1" data-hours="0.5" aria-label="Mark lesson 6.1 done">
+      <div>
+        <div class="tag">6.1 · 30 min</div>
+        <h3>What agents are good at</h3>
+        <p>Repeatable work with clear rules: reading, sorting, summarizing, drafting, looking up records, filling in forms, checking lists, watching for changes, and writing a receipt. They do not get bored and they can work at any hour.</p>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <input type="checkbox" id="l2" data-hours="1" aria-label="Mark lesson 6.2 done">
+      <div>
+        <div class="tag">6.2 · 1 hour</div>
+        <h3>Where agents predictably fail</h3>
+        <ul><li><b>Missing context</b>: something was never written down.</li><li><b>Stale facts</b>: a record changed and the agent read the old one.</li><li><b>Confident guesses</b>: filling a gap with a plausible answer.</li><li><b>Long jobs</b>: the longer a job runs, the more likely it drifts or hits a time or usage limit.</li><li><b>Screens and logins</b>: a site changed or an account expired.</li><li><b>Judgment calls with people</b>: tone, trust, exceptions, and anything involving a resident's situation.</li></ul>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <input type="checkbox" id="l3" data-hours="0.5" aria-label="Mark lesson 6.3 done">
+      <div>
+        <div class="tag">6.3 · 30 min</div>
+        <h3>Guardrails that are working as designed</h3>
+        <p>Some "failures" are the rules doing their job: an agent that stops because a message needs Grant's approval, or a money move that waits for a GO, is not broken. It is safe. Learn to tell <b>a hold</b> from <b>a break</b>.</p><p>A hold has a reason and an owner. A break has neither, or the reason does not make sense.</p>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <input type="checkbox" id="l4" data-hours="0.5" aria-label="Mark lesson 6.4 done">
+      <div>
+        <div class="tag">6.4 · 30 min</div>
+        <h3>Why reviewers exist</h3>
+        <p>No agent reviews its own work. A second agent checks outbound messages, money, big projects and rule changes. Three agents own every task, so a missed task is a three-way miss: lead, doer and reviewer. This catches errors that the doer cannot see in its own work.</p>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <input type="checkbox" id="l5" data-hours="0.5" aria-label="Mark lesson 6.5 done">
+      <div>
+        <div class="tag">6.5 · 30 min</div>
+        <h3>Design around the weakness</h3>
+        <p>Split long jobs into short ones. Write facts where agents read them. Ask for a checkable result (a link, an id, a count). Keep a human in the loop for people-sensitive calls. When the same weakness shows up twice, it is a process problem, not bad luck. Report it.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="quiz">
+    <h2>Quiz 6</h2>
+    <p class="sub">10 questions. Pick one letter each. 8 of 10 is a pass. The page grades it when you press the button. It does not show the answer key.</p>
+    <form id="quiz-form">
+      <fieldset class="q">
+        <legend>1. Agents are best at:</legend>
+        <label class="opt"><input type="radio" name="q1" value="A"> A) Repeatable work with clear rules</label>
+        <label class="opt"><input type="radio" name="q1" value="B"> B) Guessing</label>
+        <label class="opt"><input type="radio" name="q1" value="C"> C) Signing documents</label>
+        <label class="opt"><input type="radio" name="q1" value="D"> D) Deciding tone with a resident</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>2. Which is a predictable agent weakness?</legend>
+        <label class="opt"><input type="radio" name="q2" value="A"> A) Confident guesses when information is missing</label>
+        <label class="opt"><input type="radio" name="q2" value="B"> B) Reading quickly</label>
+        <label class="opt"><input type="radio" name="q2" value="C"> C) Following lists</label>
+        <label class="opt"><input type="radio" name="q2" value="D"> D) Never tiring</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>3. An agent stops because a message needs Grant's approval. That is:</legend>
+        <label class="opt"><input type="radio" name="q3" value="A"> A) A hold working as designed</label>
+        <label class="opt"><input type="radio" name="q3" value="B"> B) A break</label>
+        <label class="opt"><input type="radio" name="q3" value="C"> C) A lost job</label>
+        <label class="opt"><input type="radio" name="q3" value="D"> D) A security breach</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>4. A hold differs from a break because a hold:</legend>
+        <label class="opt"><input type="radio" name="q4" value="A"> A) Never ends</label>
+        <label class="opt"><input type="radio" name="q4" value="B"> B) Has a reason and an owner</label>
+        <label class="opt"><input type="radio" name="q4" value="C"> C) Is silent</label>
+        <label class="opt"><input type="radio" name="q4" value="D"> D) Deletes data</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>5. Why can long jobs be riskier?</legend>
+        <label class="opt"><input type="radio" name="q5" value="A"> A) They need reviewers less</label>
+        <label class="opt"><input type="radio" name="q5" value="B"> B) They get cheaper</label>
+        <label class="opt"><input type="radio" name="q5" value="C"> C) They are always correct</label>
+        <label class="opt"><input type="radio" name="q5" value="D"> D) They drift or hit time and usage limits</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>6. Who reviews outbound messages and money steps?</legend>
+        <label class="opt"><input type="radio" name="q6" value="A"> A) A second agent (reviewer)</label>
+        <label class="opt"><input type="radio" name="q6" value="B"> B) The vendor</label>
+        <label class="opt"><input type="radio" name="q6" value="C"> C) The same agent</label>
+        <label class="opt"><input type="radio" name="q6" value="D"> D) No one</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>7. A task is missed. By the three-agent principle who failed?</legend>
+        <label class="opt"><input type="radio" name="q7" value="A"> A) Lead, doer and reviewer</label>
+        <label class="opt"><input type="radio" name="q7" value="B"> B) Only Grant</label>
+        <label class="opt"><input type="radio" name="q7" value="C"> C) Only the reviewer</label>
+        <label class="opt"><input type="radio" name="q7" value="D"> D) Only the doer</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>8. The best way to handle a long job is to:</legend>
+        <label class="opt"><input type="radio" name="q8" value="A"> A) Run it overnight and ignore it</label>
+        <label class="opt"><input type="radio" name="q8" value="B"> B) Split it into short checkable jobs</label>
+        <label class="opt"><input type="radio" name="q8" value="C"> C) Hope</label>
+        <label class="opt"><input type="radio" name="q8" value="D"> D) Cancel it</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>9. The same weakness appears twice. It is probably:</legend>
+        <label class="opt"><input type="radio" name="q9" value="A"> A) Resolved</label>
+        <label class="opt"><input type="radio" name="q9" value="B"> B) A process problem to report</label>
+        <label class="opt"><input type="radio" name="q9" value="C"> C) A holiday</label>
+        <label class="opt"><input type="radio" name="q9" value="D"> D) Bad luck</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>10. Which should stay with a human?</legend>
+        <label class="opt"><input type="radio" name="q10" value="A"> A) Sorting a list</label>
+        <label class="opt"><input type="radio" name="q10" value="B"> B) Formatting a table</label>
+        <label class="opt"><input type="radio" name="q10" value="C"> C) Judgment calls about people and trust</label>
+        <label class="opt"><input type="radio" name="q10" value="D"> D) Looking up a record</label>
+      </fieldset>
+      <div class="actions">
+        <button type="submit" id="grade">Grade my quiz</button>
+        <button type="button" class="ghost" id="clear">Clear answers</button>
+      </div>
+    </form>
+    <div id="result" role="status"></div>
+  </section>
+
+  <section>
+    <h2>Practicum 6</h2>
+    <p class="sub">Graded 0 to 10 by Peter Drucker. Recall one time something from the agents did not work the way you expected. In 5-8 lines: (a) what happened, (b) was it a hold or a break, and how can you tell, (c) which weakness from lesson 6.2 it matches, (d) one change that would make it less likely next time. Then press Send. You do not copy it into the chat.</p>
+    <textarea id="pract" placeholder="Write your practicum here, then send it."></textarea>
+    <div class="actions">
+      <button type="button" id="send-pract">Send practicum</button>
+    </div>
+    <div id="pract-note"></div>
+  </section>
+
+  <section id="ask" data-module="6">
+    <h2>Ask Peter Drucker</h2>
+    <p class="sub">HQ business only. Type a question and send it. You do not copy it anywhere. The answer shows on this page.</p>
+    <textarea placeholder="Your question"></textarea>
+    <div class="actions">
+      <button type="button">Send question</button>
+    </div>
+    <div id="ask-note" data-ask-note></div>
+    <div id="ask-list" data-ask-list></div>
+  </section>
+</main>
+<footer>
+  Questions go in the box above. This page needs no sign-in.
+</footer>
+<script src="hook.js?v=20261201b"></script>
+<script>
+const HASHES = [
+  "dcd322716f6e55244baa8b640cb870e45394d615efae633a01720dbf75e1b600",
+  "ab358a18ab3ef76b7c048eccba8fcf5e7f0e4c24ead11cee0d06c2d6fc0442c1",
+  "24fb1d17b03a4bc090c4045e4ae73395d3b47a9c781c42f0ef18983bd1322140",
+  "1539e198850e75ecad87bff2295a21bc50e118bdad632e63809a0d87084ae392",
+  "ce1a3edce7277c7254acc648b7e931eb314b0ae306b8991a90ad7ec473a08318",
+  "3282d325d635d392b756bb993813c05c91924c69c9257c0d9e528726fa469706",
+  "27e3fa7f9aab4210e77a8958381a83e3267dac3436a00f9cef6857ec2e9b94d1",
+  "11fa53b3f985b1cb09acb9bb632e491e67606663c3e3a5a0f46b48432fe49c91",
+  "6c65d7b16adec01496252f975631b0de42929e0c3a919644720695c6ceff76c8",
+  "35ecf32cd2ac5f5eed681883030c6593c7ccf6af8a62d1f9d3080f6e232bc526"
+];
+const TOPICS = [
+  "strengths",
+  "weaknesses",
+  "hold vs break",
+  "hold vs break",
+  "long jobs",
+  "reviewers",
+  "three agents",
+  "design",
+  "patterns",
+  "human judgment"
+];
+const LS = "ncc-c6-m6";
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(LS) || "{}"); }
+  catch (e) { return {}; }
+}
+function save(data) {
+  localStorage.setItem(LS, JSON.stringify(data));
+  paint();
+}
+function paint() {
+  const data = load();
+  const lessons = data.lessons || {};
+  let hours = 0;
+  document.querySelectorAll("article.lesson input").forEach(function (box) {
+    box.checked = !!lessons[box.id];
+    if (box.checked) hours += Number(box.dataset.hours);
+  });
+  const quizDone = data.quiz && data.quiz.pass ? 1 : 0;
+  const pct = Math.round(((hours / 3) * 0.7 + quizDone * 0.3) * 100);
+  document.getElementById("bar").style.width = pct + "%";
+  const q = data.quiz || {};
+  let extra = "";
+  if (typeof q.last === "number") extra += " Latest quiz: " + q.last + "%.";
+  if (typeof q.pct === "number") extra += " Best: " + q.pct + "%.";
+  document.getElementById("hours").textContent = "Hours marked done: " + hours + " of 3." + extra;
+  if (data.practicum && document.activeElement !== document.getElementById("pract")) {
+    document.getElementById("pract").value = data.practicum;
+  }
+}
+function syncNote(ok, text) {
+  var el = document.getElementById("sync-note");
+  if (!el) return;
+  el.textContent = text || (ok ? "Peter Drucker was notified." : "Saved on this device. Peter Drucker was not notified. Try again.");
+}
+async function sha(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(function (b) {
+    return b.toString(16).padStart(2, "0");
+  }).join("");
+}
+document.querySelectorAll("article.lesson input").forEach(function (box) {
+  box.addEventListener("change", function () {
+    const data = load();
+    data.lessons = data.lessons || {};
+    data.lessons[box.id] = box.checked;
+    save(data);
+    if (!window.trainingNotify) {
+      syncNote(false);
+      return;
+    }
+    window.trainingNotify({ kind: "check", module: "6", lesson: box.id, done: !!box.checked })
+      .then(function () { syncNote(true, "Peter Drucker was notified."); })
+      .catch(function () { syncNote(false); });
+  });
+});
+document.getElementById("pract").addEventListener("input", function (ev) {
+  const data = load();
+  data.practicum = ev.target.value;
+  localStorage.setItem(LS, JSON.stringify(data));
+});
+document.getElementById("quiz-form").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  const box = document.getElementById("result");
+  const picks = [];
+  for (let i = 1; i <= 10; i++) {
+    const chosen = document.querySelector('input[name="q' + i + '"]:checked');
+    picks.push(chosen ? chosen.value : "");
+  }
+  if (picks.some(function (p) { return !p; })) {
+    box.className = "need";
+    box.textContent = "Answer all 10 questions, then grade again.";
+    return;
+  }
+  let correct = 0;
+  const miss = [];
+  for (let i = 0; i < 10; i++) {
+    const h = await sha("m6q" + (i + 1) + ":" + picks[i]);
+    if (h === HASHES[i]) correct += 1;
+    else miss.push(TOPICS[i]);
+  }
+  const pct = Math.round(correct * 100 / 10);
+  const pass = pct >= 80;
+  const data = load();
+  const prev = data.quiz && data.quiz.pct ? data.quiz.pct : 0;
+  data.quiz = { pct: Math.max(prev, pct), last: pct, pass: pass || !!(data.quiz && data.quiz.pass), at: new Date().toISOString() };
+  if (pass) data.quiz.pass = true;
+  save(data);
+  if (window.trainingNotify) {
+    window.trainingNotify({ kind: "quiz", module: "6", last: pct, best: data.quiz.pct, pass: !!data.quiz.pass })
+      .then(function () { syncNote(true, "Quiz score sent to Peter Drucker."); })
+      .catch(function () { syncNote(false, "Score saved on this device. Peter Drucker was not notified. Grade it again to retry."); });
+  }
+  box.className = pass ? "pass" : "fail";
+  if (pass) {
+    box.textContent = correct + " of 10. " + pct + "%. Pass. HQ work comes first. Send your practicum on this page and I will grade it.";
+  } else {
+    box.textContent = correct + " of 10. " + pct + "%. Not a pass yet, and that is fine. Review: " + miss.join("; ") + ". Retake when you are ready.";
+  }
+});
+document.getElementById("clear").addEventListener("click", function () {
+  document.querySelectorAll('#quiz-form input[type="radio"]').forEach(function (el) { el.checked = false; });
+  const box = document.getElementById("result");
+  box.className = "";
+  box.textContent = "";
+});
+document.getElementById("send-pract").addEventListener("click", function () {
+  const text = document.getElementById("pract").value.trim();
+  const note = document.getElementById("pract-note");
+  note.style.display = "block";
+  if (!text) {
+    note.className = "need";
+    note.textContent = "Write the practicum first.";
+    return;
+  }
+  if (!window.trainingNotify) {
+    note.className = "need";
+    note.textContent = "Not sent. Leave this page open and try again.";
+    return;
+  }
+  window.trainingNotify({ kind: "practicum", module: "6", text: text }).then(function () {
+    note.className = "pass";
+    note.textContent = "Sent. Peter Drucker has your practicum. You do not need to copy it.";
+  }).catch(function () {
+    note.className = "need";
+    note.textContent = "Not sent. It is still on this device. Try again.";
+  });
+});
+paint();
+if (window.trainingMountAsk) trainingMountAsk(document.getElementById("ask"));
+if (window.trainingHydrate) trainingHydrate().then(paint).catch(function () {});
+</script>
+</body>
+</html>

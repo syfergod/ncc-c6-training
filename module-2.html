@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2 · How AI models work</title>
+<style>
+  :root {
+    --bg: #070707;
+    --card: #121212;
+    --card2: #181818;
+    --line: #2a2418;
+    --gold: #e4c16a;
+    --gold2: #b8903a;
+    --ink: #f6f3ea;
+    --muted: #b7b1a4;
+    --ok: #9dcea8;
+    --bad: #e7a3a3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, rgba(228,193,106,.16), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 "Segoe UI", system-ui, sans-serif;
+  }
+  a { color: var(--gold); }
+  header, main, footer { width: min(920px, calc(100% - 32px)); margin: 0 auto; }
+  header { padding: 28px 0 8px; }
+  .brand {
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.05;
+    margin: 10px 0 8px;
+  }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .rule {
+    border: 1px solid var(--line);
+    background: #100e0a;
+    color: var(--gold);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 0 0 22px;
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .pill {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .bar {
+    height: 8px;
+    background: #221f1a;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 8px 0 4px;
+  }
+  .bar > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--gold2), var(--gold));
+  }
+  .hours { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 18px 8px;
+    margin: 0 0 16px;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: 28px;
+    margin: 0 0 8px;
+  }
+  .lesson {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 14px 0;
+    border-top: 1px solid #262218;
+  }
+  .lesson h3 { margin: 0 0 4px; font-size: 18px; }
+  .lesson p { margin: 0; color: var(--muted); }
+  .tag { color: var(--gold); font-size: 13px; letter-spacing: .04em; }
+  label.check { display: flex; gap: 8px; align-items: center; margin-top: 8px; color: var(--ink); font-size: 14px; }
+  button, .btn {
+    appearance: none;
+    border: 0;
+    background: var(--gold);
+    color: #1a1408;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  button.ghost, a.ghost {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold2);
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 14px 0;
+    border-top: 1px solid #262218;
+  }
+  legend { font-weight: 650; padding: 0; margin-bottom: 8px; }
+  .opt {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--card2);
+    border: 1px solid #2c291f;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    cursor: pointer;
+  }
+  .opt:has(input:checked) { border-color: var(--gold); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 16px; }
+  #result, #pract-note, #ask-note {
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 0 0 16px;
+    display: none;
+  }
+  #result.pass, #pract-note.pass, #ask-note.pass { display: block; background: #122016; color: var(--ok); }
+  #result.fail, #result.need, #pract-note.need, #ask-note.need { display: block; background: #241616; color: var(--bad); }
+  #ask-list article { border-top: 1px solid #262218; padding: 10px 0; }
+  #ask-list p { margin: 4px 0; color: var(--ink); }
+  #sync-note { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  textarea {
+    width: 100%;
+    min-height: 140px;
+    border-radius: 12px;
+    border: 1px solid #2c291f;
+    background: #0e0e0e;
+    color: var(--ink);
+    padding: 12px;
+    font: 16px/1.45 inherit;
+  }
+  footer { color: var(--muted); font-size: 14px; padding: 8px 0 40px; }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    section { padding: 14px 14px 4px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">National Co-Living Conference · HQ training · <a href="index.html">Dashboard</a></div>
+  <h1>Module 2. How AI models work.</h1>
+  <p class="sub">Coach: Peter Drucker. About 4 hours. Pass mark 80%. Retakes are fine.</p>
+  <p class="rule">HQ work always comes first. Do this when you do not have HQ work waiting.</p>
+  <div class="meta">
+    <span class="pill">Lesson</span>
+    <span class="pill">Graded quiz, 10 questions</span>
+    <span class="pill">Practicum, send it on this page</span>
+  </div>
+  <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+  <p class="hours" id="hours">Hours marked done: 0 of 4</p>
+  <p id="sync-note"></p>
+</header>
+<main>
+  <section>
+    <h2>Lessons</h2>
+    <p class="sub">Read each one. Check it off when you finish. The check goes to Peter Drucker on its own. It also stays on this device.</p>
+
+        <article class="lesson">
+      <input type="checkbox" id="l1" data-hours="1" aria-label="Mark lesson 2.1 done">
+      <div>
+        <div class="tag">2.1 · 1 hour</div>
+        <h3>AI Fluency: Framework and Foundations (free course)</h3>
+        <p>Finish the free official course. Write down the 4 habits it teaches (Delegation, Description, Discernment, Diligence) in your own words. You will use them in Modules 3, 6 and 7.</p>
+        <p><a class="btn" href="https://anthropic.skilljar.com/ai-fluency-framework-foundations" target="_blank" rel="noopener">Open the course</a></p>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <input type="checkbox" id="l2" data-hours="1" aria-label="Mark lesson 2.2 done">
+      <div>
+        <div class="tag">2.2 · 1 hour</div>
+        <h3>What a language model is</h3>
+        <p>A model like Claude is trained on a very large amount of text. It reads your words and writes the most useful next words, one piece (a <b>token</b>) at a time. It does not look things up unless it is given a tool to do so.</p><p>It is <b>not</b> a database and it is <b>not</b> a person. It is very good at reading, writing, summarizing, sorting and following instructions. It can still be wrong while sounding sure.</p><p>Plain rule: a model gives you a <b>good first answer fast</b>. Something checkable (a record, a number, a receipt) is what makes it trustworthy.</p>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <input type="checkbox" id="l3" data-hours="0.5" aria-label="Mark lesson 2.3 done">
+      <div>
+        <div class="tag">2.3 · 30 min</div>
+        <h3>Context: what the model can see right now</h3>
+        <p>A model only knows what is in front of it in this run: your message, the files and tool results it was handed, and its standing instructions. This is called the <b>context</b>. It is large, but it has a limit.</p><p>When a job runs, the agent starts fresh. It does not remember last week unless a note, a file or a memory was given to it. That is why C6 agents leave <b>receipts, logs and memory files</b>: those are how the next run knows what happened.</p><p>If an agent seems to have forgotten something, ask: was it written down where the agent reads?</p>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <input type="checkbox" id="l4" data-hours="1" aria-label="Mark lesson 2.4 done">
+      <div>
+        <div class="tag">2.4 · 1 hour</div>
+        <h3>Prompting basics</h3>
+        <p>A good ask has four parts: <b>the goal</b> (what done looks like), <b>the facts</b> (names, dates, where the files are), <b>the limits</b> (what not to do, who must approve) and <b>the format</b> (what the answer should look like).</p><p>Weak: <i>"Look into the Smith thing."</i><br>Strong: <i>"Find the last 3 emails from Smith about the lease. Summarize each in one line. Do not reply to anyone. Put the result in a short list."</i></p><p>Give examples when the format matters. Ask for the answer to be checked against a source when accuracy matters.</p>
+        <p><a class="btn" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Prompt engineering guide</a></p>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <input type="checkbox" id="l5" data-hours="0.5" aria-label="Mark lesson 2.5 done">
+      <div>
+        <div class="tag">2.5 · 30 min</div>
+        <h3>Why models get things wrong</h3>
+        <p>Four common causes: (1) <b>made-up details</b> when the model fills a gap (called a hallucination); (2) <b>missing context</b> it was never given; (3) <b>old information</b>, because its training has a cutoff date and the world kept moving; (4) <b>a vague ask</b> that it answered in a reasonable but wrong way.</p><p>Habit: for any number, date, name, phone number, address or dollar amount, ask where it came from. If the agent cannot point to a record, treat it as unverified.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="quiz">
+    <h2>Quiz 2</h2>
+    <p class="sub">10 questions. Pick one letter each. 8 of 10 is a pass. The page grades it when you press the button. It does not show the answer key.</p>
+    <form id="quiz-form">
+      <fieldset class="q">
+        <legend>1. A language model works by:</legend>
+        <label class="opt"><input type="radio" name="q1" value="A"> A) Calling a human to check</label>
+        <label class="opt"><input type="radio" name="q1" value="B"> B) Copying the last email it saw</label>
+        <label class="opt"><input type="radio" name="q1" value="C"> C) Looking up answers in a private database</label>
+        <label class="opt"><input type="radio" name="q1" value="D"> D) Writing the most useful next words from what it was given</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>2. The 'context' is:</legend>
+        <label class="opt"><input type="radio" name="q2" value="A"> A) The model's training cutoff</label>
+        <label class="opt"><input type="radio" name="q2" value="B"> B) The agent's reviewer</label>
+        <label class="opt"><input type="radio" name="q2" value="C"> C) What the model can see in this run: your message, files, tool results and instructions</label>
+        <label class="opt"><input type="radio" name="q2" value="D"> D) The Telegram chat</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>3. A fresh agent run does NOT automatically remember last week. What carries memory forward?</legend>
+        <label class="opt"><input type="radio" name="q3" value="A"> A) Nothing, it is magic</label>
+        <label class="opt"><input type="radio" name="q3" value="B"> B) The model's mood</label>
+        <label class="opt"><input type="radio" name="q3" value="C"> C) The pass mark</label>
+        <label class="opt"><input type="radio" name="q3" value="D"> D) Notes, files, receipts and memory files it is given</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>4. Which is the strongest ask?</legend>
+        <label class="opt"><input type="radio" name="q4" value="A"> A) 'Fix it.'</label>
+        <label class="opt"><input type="radio" name="q4" value="B"> B) 'Look into the Smith thing.'</label>
+        <label class="opt"><input type="radio" name="q4" value="C"> C) 'Do something with the lease.'</label>
+        <label class="opt"><input type="radio" name="q4" value="D"> D) 'Find Smith's last 3 lease emails, summarize each in one line, reply to no one.'</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>5. A 'hallucination' is:</legend>
+        <label class="opt"><input type="radio" name="q5" value="A"> A) A locked account</label>
+        <label class="opt"><input type="radio" name="q5" value="B"> B) A slow tool</label>
+        <label class="opt"><input type="radio" name="q5" value="C"> C) A deleted file</label>
+        <label class="opt"><input type="radio" name="q5" value="D"> D) A confident answer with made-up details</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>6. A model gives a phone number with no source. You should:</legend>
+        <label class="opt"><input type="radio" name="q6" value="A"> A) Text it right away</label>
+        <label class="opt"><input type="radio" name="q6" value="B"> B) Use it, it sounded sure</label>
+        <label class="opt"><input type="radio" name="q6" value="C"> C) Treat it as unverified until it is checked against a record</label>
+        <label class="opt"><input type="radio" name="q6" value="D"> D) Delete the answer</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>7. Why can a model be out of date?</legend>
+        <label class="opt"><input type="radio" name="q7" value="A"> A) It is tired</label>
+        <label class="opt"><input type="radio" name="q7" value="B"> B) Reviewers delete facts</label>
+        <label class="opt"><input type="radio" name="q7" value="C"> C) Gmail is down</label>
+        <label class="opt"><input type="radio" name="q7" value="D"> D) Its training has a cutoff date and the world kept moving</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>8. Which part of a good ask states what NOT to do?</legend>
+        <label class="opt"><input type="radio" name="q8" value="A"> A) The limits</label>
+        <label class="opt"><input type="radio" name="q8" value="B"> B) The format</label>
+        <label class="opt"><input type="radio" name="q8" value="C"> C) The goal</label>
+        <label class="opt"><input type="radio" name="q8" value="D"> D) The facts</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>9. What makes a model's first answer trustworthy?</legend>
+        <label class="opt"><input type="radio" name="q9" value="A"> A) It came fast</label>
+        <label class="opt"><input type="radio" name="q9" value="B"> B) It can be checked against a record, number or receipt</label>
+        <label class="opt"><input type="radio" name="q9" value="C"> C) It uses big words</label>
+        <label class="opt"><input type="radio" name="q9" value="D"> D) It is long</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>10. A model is best described as:</legend>
+        <label class="opt"><input type="radio" name="q10" value="A"> A) A very capable reader and writer that can still be confidently wrong</label>
+        <label class="opt"><input type="radio" name="q10" value="B"> B) A person with opinions</label>
+        <label class="opt"><input type="radio" name="q10" value="C"> C) A search engine only</label>
+        <label class="opt"><input type="radio" name="q10" value="D"> D) A database of true facts</label>
+      </fieldset>
+      <div class="actions">
+        <button type="submit" id="grade">Grade my quiz</button>
+        <button type="button" class="ghost" id="clear">Clear answers</button>
+      </div>
+    </form>
+    <div id="result" role="status"></div>
+  </section>
+
+  <section>
+    <h2>Practicum 2</h2>
+    <p class="sub">Graded 0 to 10 by Peter Drucker. Take one ask you have given (or would give) an agent. In 5-8 lines: (a) write the ask as you would normally say it, (b) rewrite it with goal, facts, limits and format, (c) name one fact in the answer you would check against a record before trusting it. Then press Send. You do not copy it into the chat.</p>
+    <textarea id="pract" placeholder="Write your practicum here, then send it."></textarea>
+    <div class="actions">
+      <button type="button" id="send-pract">Send practicum</button>
+    </div>
+    <div id="pract-note"></div>
+  </section>
+
+  <section id="ask" data-module="2">
+    <h2>Ask Peter Drucker</h2>
+    <p class="sub">HQ business only. Type a question and send it. You do not copy it anywhere. The answer shows on this page.</p>
+    <textarea placeholder="Your question"></textarea>
+    <div class="actions">
+      <button type="button">Send question</button>
+    </div>
+    <div id="ask-note" data-ask-note></div>
+    <div id="ask-list" data-ask-list></div>
+  </section>
+</main>
+<footer>
+  Questions go in the box above. This page needs no sign-in.
+</footer>
+<script src="hook.js?v=20261201b"></script>
+<script>
+const HASHES = [
+  "ecd7a6690bf2d30934773fc825a47faff3d1f27a9036a457c5a07db960e40b1e",
+  "2778dd4217a1f947f89590b1c666ad673846e55ce143c07c7ef0a9b681710244",
+  "684bb0697c8e51a2e4dba47e5c4b2e2c6840497f754921bf4c9b211ab6e4834e",
+  "422b999e7b77e8093dd4d578c4e7cbadbb24e122c4fc829a2b1b1b499cf4d6f6",
+  "ff619dfcc8146401b42359ded31a92ee5b23d3c76c800a5db7276ee5243a39df",
+  "849e6d4e79c98cb021eadd330ddf4a0097a0b71bc243d80f5581686e760958c6",
+  "0ee21a19ed623468c85cd5219e7c4668444d1791675b0ca20e479af6941d7897",
+  "389a2812240be55a81fc86e522c61f23d7f8d4597b0b70627f243efcb93fb439",
+  "da703ea276940750900aa1732be59a3560b693a8ee0d3ba8006cf865a2323a20",
+  "aff73b1de44f9fdf7d73cb8bb8c8dc006a36374d6249ee1248832c244cd15483"
+];
+const TOPICS = [
+  "what a model does",
+  "context",
+  "memory",
+  "good prompts",
+  "hallucination",
+  "verify facts",
+  "training cutoff",
+  "parts of an ask",
+  "checkable answers",
+  "what a model is"
+];
+const LS = "ncc-c6-m2";
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(LS) || "{}"); }
+  catch (e) { return {}; }
+}
+function save(data) {
+  localStorage.setItem(LS, JSON.stringify(data));
+  paint();
+}
+function paint() {
+  const data = load();
+  const lessons = data.lessons || {};
+  let hours = 0;
+  document.querySelectorAll("article.lesson input").forEach(function (box) {
+    box.checked = !!lessons[box.id];
+    if (box.checked) hours += Number(box.dataset.hours);
+  });
+  const quizDone = data.quiz && data.quiz.pass ? 1 : 0;
+  const pct = Math.round(((hours / 4) * 0.7 + quizDone * 0.3) * 100);
+  document.getElementById("bar").style.width = pct + "%";
+  const q = data.quiz || {};
+  let extra = "";
+  if (typeof q.last === "number") extra += " Latest quiz: " + q.last + "%.";
+  if (typeof q.pct === "number") extra += " Best: " + q.pct + "%.";
+  document.getElementById("hours").textContent = "Hours marked done: " + hours + " of 4." + extra;
+  if (data.practicum && document.activeElement !== document.getElementById("pract")) {
+    document.getElementById("pract").value = data.practicum;
+  }
+}
+function syncNote(ok, text) {
+  var el = document.getElementById("sync-note");
+  if (!el) return;
+  el.textContent = text || (ok ? "Peter Drucker was notified." : "Saved on this device. Peter Drucker was not notified. Try again.");
+}
+async function sha(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(function (b) {
+    return b.toString(16).padStart(2, "0");
+  }).join("");
+}
+document.querySelectorAll("article.lesson input").forEach(function (box) {
+  box.addEventListener("change", function () {
+    const data = load();
+    data.lessons = data.lessons || {};
+    data.lessons[box.id] = box.checked;
+    save(data);
+    if (!window.trainingNotify) {
+      syncNote(false);
+      return;
+    }
+    window.trainingNotify({ kind: "check", module: "2", lesson: box.id, done: !!box.checked })
+      .then(function () { syncNote(true, "Peter Drucker was notified."); })
+      .catch(function () { syncNote(false); });
+  });
+});
+document.getElementById("pract").addEventListener("input", function (ev) {
+  const data = load();
+  data.practicum = ev.target.value;
+  localStorage.setItem(LS, JSON.stringify(data));
+});
+document.getElementById("quiz-form").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  const box = document.getElementById("result");
+  const picks = [];
+  for (let i = 1; i <= 10; i++) {
+    const chosen = document.querySelector('input[name="q' + i + '"]:checked');
+    picks.push(chosen ? chosen.value : "");
+  }
+  if (picks.some(function (p) { return !p; })) {
+    box.className = "need";
+    box.textContent = "Answer all 10 questions, then grade again.";
+    return;
+  }
+  let correct = 0;
+  const miss = [];
+  for (let i = 0; i < 10; i++) {
+    const h = await sha("m2q" + (i + 1) + ":" + picks[i]);
+    if (h === HASHES[i]) correct += 1;
+    else miss.push(TOPICS[i]);
+  }
+  const pct = Math.round(correct * 100 / 10);
+  const pass = pct >= 80;
+  const data = load();
+  const prev = data.quiz && data.quiz.pct ? data.quiz.pct : 0;
+  data.quiz = { pct: Math.max(prev, pct), last: pct, pass: pass || !!(data.quiz && data.quiz.pass), at: new Date().toISOString() };
+  if (pass) data.quiz.pass = true;
+  save(data);
+  if (window.trainingNotify) {
+    window.trainingNotify({ kind: "quiz", module: "2", last: pct, best: data.quiz.pct, pass: !!data.quiz.pass })
+      .then(function () { syncNote(true, "Quiz score sent to Peter Drucker."); })
+      .catch(function () { syncNote(false, "Score saved on this device. Peter Drucker was not notified. Grade it again to retry."); });
+  }
+  box.className = pass ? "pass" : "fail";
+  if (pass) {
+    box.textContent = correct + " of 10. " + pct + "%. Pass. HQ work comes first. Send your practicum on this page and I will grade it.";
+  } else {
+    box.textContent = correct + " of 10. " + pct + "%. Not a pass yet, and that is fine. Review: " + miss.join("; ") + ". Retake when you are ready.";
+  }
+});
+document.getElementById("clear").addEventListener("click", function () {
+  document.querySelectorAll('#quiz-form input[type="radio"]').forEach(function (el) { el.checked = false; });
+  const box = document.getElementById("result");
+  box.className = "";
+  box.textContent = "";
+});
+document.getElementById("send-pract").addEventListener("click", function () {
+  const text = document.getElementById("pract").value.trim();
+  const note = document.getElementById("pract-note");
+  note.style.display = "block";
+  if (!text) {
+    note.className = "need";
+    note.textContent = "Write the practicum first.";
+    return;
+  }
+  if (!window.trainingNotify) {
+    note.className = "need";
+    note.textContent = "Not sent. Leave this page open and try again.";
+    return;
+  }
+  window.trainingNotify({ kind: "practicum", module: "2", text: text }).then(function () {
+    note.className = "pass";
+    note.textContent = "Sent. Peter Drucker has your practicum. You do not need to copy it.";
+  }).catch(function () {
+    note.className = "need";
+    note.textContent = "Not sent. It is still on this device. Try again.";
+  });
+});
+paint();
+if (window.trainingMountAsk) trainingMountAsk(document.getElementById("ask"));
+if (window.trainingHydrate) trainingHydrate().then(paint).catch(function () {});
+</script>
+</body>
+</html>

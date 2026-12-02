@@ -46,13 +46,15 @@
   }
 
   function paint(list) {
-    document.querySelectorAll("[data-ask] .replies").forEach(function (box) {
+    var answers = list || [];
+    window.__nccAnswers = answers;
+    document.querySelectorAll("[data-ask] .replies, [data-ask-list]").forEach(function (box) {
       box.textContent = "";
-      if (!list.length) {
+      if (!answers.length) {
         box.appendChild(el("p", "sub", "No reply yet."));
         return;
       }
-      list.forEach(function (item) {
+      answers.forEach(function (item) {
         box.appendChild(el("p", "reply", item.text || ""));
       });
     });
@@ -128,9 +130,69 @@
     ".ask-note{display:none;border-radius:12px;padding:12px 14px;margin:0 0 10px}",
     ".ask-note.pass{display:block;background:#122016;color:#9dcea8}",
     ".ask-note.need{display:block;background:#241616;color:#e7a3a3}",
-    ".ask-card .reply{margin:0 0 8px;white-space:pre-wrap}"
+    ".ask-card .reply, [data-ask-list] .reply{margin:0 0 8px;white-space:pre-wrap}"
   ].join("");
   document.head.appendChild(css);
+
+  window.trainingNotify = function (payload) {
+    payload = payload || {};
+    var kind = payload.kind || "event";
+    var module = String(payload.module || "1");
+    var type = kind;
+    var data = { kind: kind };
+    if (kind === "check") {
+      type = "checkoff";
+      data = { lesson: payload.lesson, done: !!payload.done };
+    } else if (kind === "quiz") {
+      type = "quiz";
+      data = { last: payload.last, best: payload.best, pass: !!payload.pass };
+    } else if (kind === "practicum" || kind === "question") {
+      type = kind;
+      data = { text: payload.text || "" };
+    }
+    return post(type, module, data);
+  };
+
+  window.trainingHydrate = function () {
+    return fetch(BASE + "/answers?sid=" + encodeURIComponent(sid()), { cache: "no-store" })
+      .then(function (res) { return res.json(); })
+      .then(function (body) {
+        paint((body && body.answers) || []);
+        return body;
+      });
+  };
+
+  window.trainingMountAsk = function (root) {
+    if (!root || root.getAttribute("data-ready")) return;
+    root.setAttribute("data-ready", "1");
+    var box = root.querySelector("textarea");
+    var btn = root.querySelector("button");
+    var status = root.querySelector("[data-ask-note]");
+    function say(ok, text) {
+      if (!status) return;
+      status.style.display = "block";
+      status.className = ok ? "pass" : "need";
+      status.textContent = text;
+    }
+    if (!(btn && box)) return;
+    btn.addEventListener("click", function () {
+      var text = (box.value || "").trim();
+      if (!text) {
+        say(false, "Write a question first.");
+        return;
+      }
+      btn.disabled = true;
+      post("question", root.getAttribute("data-module") || "1", { text: text }).then(function () {
+        say(true, "Sent.");
+        box.value = "";
+        return window.trainingHydrate();
+      }).catch(function () {
+        say(false, "Not sent. Check the connection and press Send again.");
+      }).then(function () {
+        btn.disabled = false;
+      });
+    });
+  };
 
   window.NCCHook = { post: post, sid: sid };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

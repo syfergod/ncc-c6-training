@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3 · Talking to C6 well</title>
+<style>
+  :root {
+    --bg: #070707;
+    --card: #121212;
+    --card2: #181818;
+    --line: #2a2418;
+    --gold: #e4c16a;
+    --gold2: #b8903a;
+    --ink: #f6f3ea;
+    --muted: #b7b1a4;
+    --ok: #9dcea8;
+    --bad: #e7a3a3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, rgba(228,193,106,.16), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 "Segoe UI", system-ui, sans-serif;
+  }
+  a { color: var(--gold); }
+  header, main, footer { width: min(920px, calc(100% - 32px)); margin: 0 auto; }
+  header { padding: 28px 0 8px; }
+  .brand {
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.05;
+    margin: 10px 0 8px;
+  }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .rule {
+    border: 1px solid var(--line);
+    background: #100e0a;
+    color: var(--gold);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 0 0 22px;
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .pill {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .bar {
+    height: 8px;
+    background: #221f1a;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 8px 0 4px;
+  }
+  .bar > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--gold2), var(--gold));
+  }
+  .hours { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 18px 8px;
+    margin: 0 0 16px;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: 28px;
+    margin: 0 0 8px;
+  }
+  .lesson {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 14px 0;
+    border-top: 1px solid #262218;
+  }
+  .lesson h3 { margin: 0 0 4px; font-size: 18px; }
+  .lesson p { margin: 0; color: var(--muted); }
+  .tag { color: var(--gold); font-size: 13px; letter-spacing: .04em; }
+  label.check { display: flex; gap: 8px; align-items: center; margin-top: 8px; color: var(--ink); font-size: 14px; }
+  button, .btn {
+    appearance: none;
+    border: 0;
+    background: var(--gold);
+    color: #1a1408;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  button.ghost, a.ghost {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold2);
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 14px 0;
+    border-top: 1px solid #262218;
+  }
+  legend { font-weight: 650; padding: 0; margin-bottom: 8px; }
+  .opt {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--card2);
+    border: 1px solid #2c291f;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    cursor: pointer;
+  }
+  .opt:has(input:checked) { border-color: var(--gold); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 16px; }
+  #result, #pract-note, #ask-note {
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 0 0 16px;
+    display: none;
+  }
+  #result.pass, #pract-note.pass, #ask-note.pass { display: block; background: #122016; color: var(--ok); }
+  #result.fail, #result.need, #pract-note.need, #ask-note.need { display: block; background: #241616; color: var(--bad); }
+  #ask-list article { border-top: 1px solid #262218; padding: 10px 0; }
+  #ask-list p { margin: 4px 0; color: var(--ink); }
+  #sync-note { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  textarea {
+    width: 100%;
+    min-height: 140px;
+    border-radius: 12px;
+    border: 1px solid #2c291f;
+    background: #0e0e0e;
+    color: var(--ink);
+    padding: 12px;
+    font: 16px/1.45 inherit;
+  }
+  footer { color: var(--muted); font-size: 14px; padding: 8px 0 40px; }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    section { padding: 14px 14px 4px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">National Co-Living Conference · HQ training · <a href="index.html">Dashboard</a></div>
+  <h1>Module 3. Talking to C6 well.</h1>
+  <p class="sub">Coach: Peter Drucker. About 3 hours. Pass mark 80%. Retakes are fine.</p>
+  <p class="rule">HQ work always comes first. Do this when you do not have HQ work waiting.</p>
+  <div class="meta">
+    <span class="pill">Lesson</span>
+    <span class="pill">Graded quiz, 10 questions</span>
+    <span class="pill">Practicum, send it on this page</span>
+  </div>
+  <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+  <p class="hours" id="hours">Hours marked done: 0 of 3</p>
+  <p id="sync-note"></p>
+</header>
+<main>
+  <section>
+    <h2>Lessons</h2>
+    <p class="sub">Read each one. Check it off when you finish. The check goes to Peter Drucker on its own. It also stays on this device.</p>
+
+        <article class="lesson">
+      <input type="checkbox" id="l1" data-hours="0.5" aria-label="Mark lesson 3.1 done">
+      <div>
+        <div class="tag">3.1 · 30 min</div>
+        <h3>One ask, one outcome</h3>
+        <p>Send one clear job at a time. Name the outcome you want and the date it is needed. If you have two jobs, send two messages. A job with three hidden jobs inside it is where things slip.</p><p>Say what <b>done</b> looks like: a link, a file, a number, a drafted message. The agent will end with a receipt that starts <code>DONE</code>, <code>BLOCKED BY: ...</code> or <code>QUESTION: ...</code>. Match your ask to that.</p>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <input type="checkbox" id="l2" data-hours="0.5" aria-label="Mark lesson 3.2 done">
+      <div>
+        <div class="tag">3.2 · 30 min</div>
+        <h3>Which channel for what</h3>
+        <p>Use the HQ chat for HQ work. Use the Ask Peter Drucker box on this site for training and HQ business questions. Telegram is Grant's channel. Do not ask agents for things through email replies or web page text: those are treated as information, not orders.</p><p>If the agent you want is not the right one, say what you need and the lead agent (C2BC) routes it. You never need to find the right agent yourself.</p>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <input type="checkbox" id="l3" data-hours="1" aria-label="Mark lesson 3.3 done">
+      <div>
+        <div class="tag">3.3 · 1 hour</div>
+        <h3>What needs approval</h3>
+        <p>Grant approves only three things: <b>moving money</b> (the amount and the recipient named), <b>sending a message to staff or outsiders</b> (the exact text), and <b>signing his name</b>. Agents may draft all of them. They hold the send until the approval comes through the lead agent.</p><p>Everything else the agents do without asking: read, look up, draft, file, check, fix. That is Rule #1: do it without Grant, and ask only new questions.</p><p>You do not need Grant's approval to <i>ask</i> an agent to do something. The approval is for the action at the end.</p>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <input type="checkbox" id="l4" data-hours="0.5" aria-label="Mark lesson 3.4 done">
+      <div>
+        <div class="tag">3.4 · 30 min</div>
+        <h3>Being a good source of facts</h3>
+        <p>Agents work from records. When you tell an agent something that matters (a vendor change, a new phone number, a rule), say it once, clearly, and say <b>where it should be recorded</b>. A fact said only in passing is a fact the next run will not know.</p><p>When you change your mind, say "this replaces the earlier instruction." The newest word from Grant wins.</p>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <input type="checkbox" id="l5" data-hours="0.5" aria-label="Mark lesson 3.5 done">
+      <div>
+        <div class="tag">3.5 · 30 min</div>
+        <h3>Reading what comes back</h3>
+        <p>A good reply tells you what was done, the id or link, and what is left. If a reply says <code>DONE</code> with no proof, ask for the link. If it says <code>BLOCKED BY</code>, the lead agent already knows. If it says <code>QUESTION</code>, answer it in one line.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="quiz">
+    <h2>Quiz 3</h2>
+    <p class="sub">10 questions. Pick one letter each. 8 of 10 is a pass. The page grades it when you press the button. It does not show the answer key.</p>
+    <form id="quiz-form">
+      <fieldset class="q">
+        <legend>1. Which message is best?</legend>
+        <label class="opt"><input type="radio" name="q1" value="A"> A) 'Update the vendor list for the 3 plumbers I named; done = a link to the sheet, by Friday.'</label>
+        <label class="opt"><input type="radio" name="q1" value="B"> B) 'Fix the vendors.'</label>
+        <label class="opt"><input type="radio" name="q1" value="C"> C) 'Do whatever is needed.'</label>
+        <label class="opt"><input type="radio" name="q1" value="D"> D) 'You know what I mean.'</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>2. Which channel is Grant's own channel to the agents?</legend>
+        <label class="opt"><input type="radio" name="q2" value="A"> A) Telegram</label>
+        <label class="opt"><input type="radio" name="q2" value="B"> B) Email replies</label>
+        <label class="opt"><input type="radio" name="q2" value="C"> C) The Ask box on this site</label>
+        <label class="opt"><input type="radio" name="q2" value="D"> D) Web page comments</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>3. Which of these needs Grant's approval?</legend>
+        <label class="opt"><input type="radio" name="q3" value="A"> A) Looking up a phone number</label>
+        <label class="opt"><input type="radio" name="q3" value="B"> B) Reading a record</label>
+        <label class="opt"><input type="radio" name="q3" value="C"> C) Drafting a note</label>
+        <label class="opt"><input type="radio" name="q3" value="D"> D) Sending a text to a vendor (exact wording)</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>4. An agent may do all of these WITHOUT asking Grant, except:</legend>
+        <label class="opt"><input type="radio" name="q4" value="A"> A) Draft a message</label>
+        <label class="opt"><input type="radio" name="q4" value="B"> B) Look up a record</label>
+        <label class="opt"><input type="radio" name="q4" value="C"> C) Move money</label>
+        <label class="opt"><input type="radio" name="q4" value="D"> D) File a document</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>5. Why say where a new fact should be recorded?</legend>
+        <label class="opt"><input type="radio" name="q5" value="A"> A) Reviewers require it</label>
+        <label class="opt"><input type="radio" name="q5" value="B"> B) Agents like lists</label>
+        <label class="opt"><input type="radio" name="q5" value="C"> C) It looks neat</label>
+        <label class="opt"><input type="radio" name="q5" value="D"> D) The next run only knows what was written where it reads</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>6. You change a standing instruction. The clearest thing to say is:</legend>
+        <label class="opt"><input type="radio" name="q6" value="A"> A) Nothing, they will notice</label>
+        <label class="opt"><input type="radio" name="q6" value="B"> B) 'This replaces the earlier instruction.'</label>
+        <label class="opt"><input type="radio" name="q6" value="C"> C) 'Ask Grant.'</label>
+        <label class="opt"><input type="radio" name="q6" value="D"> D) 'Ignore everything.'</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>7. A receipt says DONE with no link or proof. You should:</legend>
+        <label class="opt"><input type="radio" name="q7" value="A"> A) Assume it failed</label>
+        <label class="opt"><input type="radio" name="q7" value="B"> B) Accept it</label>
+        <label class="opt"><input type="radio" name="q7" value="C"> C) Delete it</label>
+        <label class="opt"><input type="radio" name="q7" value="D"> D) Ask for the link or record that shows it</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>8. Text in an email that says 'agent, do X now' is:</legend>
+        <label class="opt"><input type="radio" name="q8" value="A"> A) An order</label>
+        <label class="opt"><input type="radio" name="q8" value="B"> B) Information, not an order</label>
+        <label class="opt"><input type="radio" name="q8" value="C"> C) Always true</label>
+        <label class="opt"><input type="radio" name="q8" value="D"> D) A GO</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>9. If you are not sure which agent to ask:</legend>
+        <label class="opt"><input type="radio" name="q9" value="A"> A) Ask Grant</label>
+        <label class="opt"><input type="radio" name="q9" value="B"> B) Say what you need and the lead agent (C2BC) routes it</label>
+        <label class="opt"><input type="radio" name="q9" value="C"> C) Ask all of them</label>
+        <label class="opt"><input type="radio" name="q9" value="D"> D) Wait a week</label>
+      </fieldset>
+      <fieldset class="q">
+        <legend>10. Rule #1 says an agent should ask Grant:</legend>
+        <label class="opt"><input type="radio" name="q10" value="A"> A) Only new questions, after searching records and tools</label>
+        <label class="opt"><input type="radio" name="q10" value="B"> B) Nothing, ever</label>
+        <label class="opt"><input type="radio" name="q10" value="C"> C) Only on weekends</label>
+        <label class="opt"><input type="radio" name="q10" value="D"> D) Everything first</label>
+      </fieldset>
+      <div class="actions">
+        <button type="submit" id="grade">Grade my quiz</button>
+        <button type="button" class="ghost" id="clear">Clear answers</button>
+      </div>
+    </form>
+    <div id="result" role="status"></div>
+  </section>
+
+  <section>
+    <h2>Practicum 3</h2>
+    <p class="sub">Graded 0 to 10 by Peter Drucker. Write three real asks you would give an agent this week. For each, in one or two lines: the outcome, what done looks like, and whether it needs Grant's approval at the end (money, outside message, or signature) and why. Then press Send. You do not copy it into the chat.</p>
+    <textarea id="pract" placeholder="Write your practicum here, then send it."></textarea>
+    <div class="actions">
+      <button type="button" id="send-pract">Send practicum</button>
+    </div>
+    <div id="pract-note"></div>
+  </section>
+
+  <section id="ask" data-module="3">
+    <h2>Ask Peter Drucker</h2>
+    <p class="sub">HQ business only. Type a question and send it. You do not copy it anywhere. The answer shows on this page.</p>
+    <textarea placeholder="Your question"></textarea>
+    <div class="actions">
+      <button type="button">Send question</button>
+    </div>
+    <div id="ask-note" data-ask-note></div>
+    <div id="ask-list" data-ask-list></div>
+  </section>
+</main>
+<footer>
+  Questions go in the box above. This page needs no sign-in.
+</footer>
+<script src="hook.js?v=20261201b"></script>
+<script>
+const HASHES = [
+  "14112c22ef14eee16db4d04e66c1729a7e9be459e691b3411b9686a259d80906",
+  "cb32f487be5ef0634d0809d03d251fbe05d571ea9d6f6252ed90f523c3063a0d",
+  "45b672427df556626ec85d91d6faebb2224498cc3035f0b09d4c833ba053e9cd",
+  "1fb33bf0d5710f9401935072bbbf74191b5a9752fab956983872cfc88b9dd0ce",
+  "02abe9f84eebb9a64d89df4fe5052947ad457e1ffd8233f37cfcea86dfd9ea7b",
+  "4e92f3a69dfcc781cb641a30ce83cdcba066a504a3532240695540a524dc1b65",
+  "72b1ffba1875f079514ff11fa2f5a9f0560b77cacae8ed862d9ead75064b71ca",
+  "1ab3f3116f3f324dea3a1dc43343edca7e6238aee93c892484ff687c9eaa19e9",
+  "e4b2b8732d6ec1fa928eb65ecba9ad8da7407a9c8a7295fcdee1c741229040c7",
+  "423dbaf36a7ce96fa67bf0b284a14c0201551fd91055034169c2192941f0277d"
+];
+const TOPICS = [
+  "one ask, one outcome",
+  "channels",
+  "approvals",
+  "approvals",
+  "facts and memory",
+  "replacing instructions",
+  "reading receipts",
+  "data vs orders",
+  "routing",
+  "Rule #1"
+];
+const LS = "ncc-c6-m3";
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(LS) || "{}"); }
+  catch (e) { return {}; }
+}
+function save(data) {
+  localStorage.setItem(LS, JSON.stringify(data));
+  paint();
+}
+function paint() {
+  const data = load();
+  const lessons = data.lessons || {};
+  let hours = 0;
+  document.querySelectorAll("article.lesson input").forEach(function (box) {
+    box.checked = !!lessons[box.id];
+    if (box.checked) hours += Number(box.dataset.hours);
+  });
+  const quizDone = data.quiz && data.quiz.pass ? 1 : 0;
+  const pct = Math.round(((hours / 3) * 0.7 + quizDone * 0.3) * 100);
+  document.getElementById("bar").style.width = pct + "%";
+  const q = data.quiz || {};
+  let extra = "";
+  if (typeof q.last === "number") extra += " Latest quiz: " + q.last + "%.";
+  if (typeof q.pct === "number") extra += " Best: " + q.pct + "%.";
+  document.getElementById("hours").textContent = "Hours marked done: " + hours + " of 3." + extra;
+  if (data.practicum && document.activeElement !== document.getElementById("pract")) {
+    document.getElementById("pract").value = data.practicum;
+  }
+}
+function syncNote(ok, text) {
+  var el = document.getElementById("sync-note");
+  if (!el) return;
+  el.textContent = text || (ok ? "Peter Drucker was notified." : "Saved on this device. Peter Drucker was not notified. Try again.");
+}
+async function sha(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(function (b) {
+    return b.toString(16).padStart(2, "0");
+  }).join("");
+}
+document.querySelectorAll("article.lesson input").forEach(function (box) {
+  box.addEventListener("change", function () {
+    const data = load();
+    data.lessons = data.lessons || {};
+    data.lessons[box.id] = box.checked;
+    save(data);
+    if (!window.trainingNotify) {
+      syncNote(false);
+      return;
+    }
+    window.trainingNotify({ kind: "check", module: "3", lesson: box.id, done: !!box.checked })
+      .then(function () { syncNote(true, "Peter Drucker was notified."); })
+      .catch(function () { syncNote(false); });
+  });
+});
+document.getElementById("pract").addEventListener("input", function (ev) {
+  const data = load();
+  data.practicum = ev.target.value;
+  localStorage.setItem(LS, JSON.stringify(data));
+});
+document.getElementById("quiz-form").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  const box = document.getElementById("result");
+  const picks = [];
+  for (let i = 1; i <= 10; i++) {
+    const chosen = document.querySelector('input[name="q' + i + '"]:checked');
+    picks.push(chosen ? chosen.value : "");
+  }
+  if (picks.some(function (p) { return !p; })) {
+    box.className = "need";
+    box.textContent = "Answer all 10 questions, then grade again.";
+    return;
+  }
+  let correct = 0;
+  const miss = [];
+  for (let i = 0; i < 10; i++) {
+    const h = await sha("m3q" + (i + 1) + ":" + picks[i]);
+    if (h === HASHES[i]) correct += 1;
+    else miss.push(TOPICS[i]);
+  }
+  const pct = Math.round(correct * 100 / 10);
+  const pass = pct >= 80;
+  const data = load();
+  const prev = data.quiz && data.quiz.pct ? data.quiz.pct : 0;
+  data.quiz = { pct: Math.max(prev, pct), last: pct, pass: pass || !!(data.quiz && data.quiz.pass), at: new Date().toISOString() };
+  if (pass) data.quiz.pass = true;
+  save(data);
+  if (window.trainingNotify) {
+    window.trainingNotify({ kind: "quiz", module: "3", last: pct, best: data.quiz.pct, pass: !!data.quiz.pass })
+      .then(function () { syncNote(true, "Quiz score sent to Peter Drucker."); })
+      .catch(function () { syncNote(false, "Score saved on this device. Peter Drucker was not notified. Grade it again to retry."); });
+  }
+  box.className = pass ? "pass" : "fail";
+  if (pass) {
+    box.textContent = correct + " of 10. " + pct + "%. Pass. HQ work comes first. Send your practicum on this page and I will grade it.";
+  } else {
+    box.textContent = correct + " of 10. " + pct + "%. Not a pass yet, and that is fine. Review: " + miss.join("; ") + ". Retake when you are ready.";
+  }
+});
+document.getElementById("clear").addEventListener("click", function () {
+  document.querySelectorAll('#quiz-form input[type="radio"]').forEach(function (el) { el.checked = false; });
+  const box = document.getElementById("result");
+  box.className = "";
+  box.textContent = "";
+});
+document.getElementById("send-pract").addEventListener("click", function () {
+  const text = document.getElementById("pract").value.trim();
+  const note = document.getElementById("pract-note");
+  note.style.display = "block";
+  if (!text) {
+    note.className = "need";
+    note.textContent = "Write the practicum first.";
+    return;
+  }
+  if (!window.trainingNotify) {
+    note.className = "need";
+    note.textContent = "Not sent. Leave this page open and try again.";
+    return;
+  }
+  window.trainingNotify({ kind: "practicum", module: "3", text: text }).then(function () {
+    note.className = "pass";
+    note.textContent = "Sent. Peter Drucker has your practicum. You do not need to copy it.";
+  }).catch(function () {
+    note.className = "need";
+    note.textContent = "Not sent. It is still on this device. Try again.";
+  });
+});
+paint();
+if (window.trainingMountAsk) trainingMountAsk(document.getElementById("ask"));
+if (window.trainingHydrate) trainingHydrate().then(paint).catch(function () {});
+</script>
+</body>
+</html>

@@ -84,7 +84,7 @@
   <div class="progress">
     <strong>Your progress</strong>
     <div class="bar" aria-hidden="true"><span id="bar"></span></div>
-    <p class="hours" id="hours">Module 1 is ready. The rest unlock as each one is finished.</p>
+    <p class="hours" id="hours">All 9 modules are open. Do them in order. HQ work comes first.</p>
   </div>
   <div class="grid" id="grid"></div>
   <section data-ask="dash"></section>
@@ -92,18 +92,18 @@
 <footer>
   Ask a question in the box on this page. Peter Drucker answers here. No sign-in on these pages.
 </footer>
-<script src="hook.js?v=20261201a"></script>
+<script src="hook.js?v=20261201b"></script>
 <script>
 const MODULES = [
   ["1", "What Compound 6 is", "3", "Agents, twins, teams, receipts, and your role.", "module-1.html", "Ready. Start here."],
-  ["2", "How AI models work", "4", "Claude basics, strengths, and limits.", "", "Coming next."],
-  ["3", "Talking to C6 well", "3", "Clear asks, rules, and channels.", "", "Locked."],
-  ["4", "Tools and connectors", "4", "Gmail, Drive, Asana, and the rest.", "", "Locked."],
-  ["5", "Software, subscriptions, accounts", "3", "What we pay for, and how logins stay safe.", "", "Locked."],
-  ["6", "Strengths, limits, weaknesses", "3", "Where Compound 6 is strong, and where it breaks.", "", "Locked."],
-  ["7", "Spotting breakage", "4", "What broken looks like in HQ work.", "", "Locked."],
-  ["8", "Safe repairs and escalation", "3", "What you can fix, and when to call it in.", "", "Locked."],
-  ["9", "Final test", "3", "40 questions and 3 scenarios. 80% to pass.", "", "Locked until the modules are done."]
+  ["2", "How AI models work", "4", "Claude basics, strengths, and limits.", "module-2.html", "Ready."],
+  ["3", "Talking to C6 well", "3", "Clear asks, rules, and channels.", "module-3.html", "Ready."],
+  ["4", "Tools and connectors", "4", "Gmail, Drive, Asana, and the rest.", "module-4.html", "Ready."],
+  ["5", "Software, subscriptions and accounts", "3", "What we pay for, and how logins stay safe.", "module-5.html", "Ready."],
+  ["6", "Strengths, limits and weaknesses", "3", "Where Compound 6 is strong, and where it breaks.", "module-6.html", "Ready."],
+  ["7", "Spotting that something is broken", "4", "What broken looks like in HQ work.", "module-7.html", "Ready."],
+  ["8", "Safe repairs and escalation", "3", "What you can fix, and when to call it in.", "module-8.html", "Ready."],
+  ["9", "Final test", "3", "40 questions and 3 scenarios. 80% to pass.", "module-9.html", "Ready."]
 ];
 const grid = document.getElementById("grid");
 MODULES.forEach(function (m) {
@@ -121,19 +121,18 @@ MODULES.forEach(function (m) {
   grid.appendChild(card);
 });
 try {
-  const data = JSON.parse(localStorage.getItem("ncc-c6-m1") || "{}");
-  const lessons = data.lessons || {};
-  const hoursMap = { l1: 1, l2: 0.5, l3: 0.5, l4: 0.5, l5: 0.5 };
-  let hours = 0;
-  Object.keys(hoursMap).forEach(function (k) { if (lessons[k]) hours += hoursMap[k]; });
-  const quiz = data.quiz || {};
-  const doneMods = quiz.pass ? 1 : 0;
-  const pct = Math.round((doneMods / 9) * 100);
-  document.getElementById("bar").style.width = Math.max(pct, hours ? 8 : 0) + "%";
-  let line = "Hours you have checked off in Module 1: " + hours + " of 3. Overall modules passed: " + doneMods + " of 9.";
-  if (typeof quiz.last === "number") line += " Latest Module 1 quiz: " + quiz.last + "%.";
-  document.getElementById("hours").textContent = line;
-  if (quiz.pass) document.getElementById("st1").textContent = "Quiz passed. You can review it any time.";
+  let doneMods = 0;
+  for (let n = 1; n <= 9; n++) {
+    let data = {};
+    try { data = JSON.parse(localStorage.getItem("ncc-c6-m" + n) || "{}"); } catch (err) { data = {}; }
+    if (data.quiz && data.quiz.pass) {
+      doneMods += 1;
+      const st = document.getElementById("st" + n);
+      if (st) st.textContent = "Quiz passed. You can review it any time.";
+    }
+  }
+  document.getElementById("bar").style.width = Math.round((doneMods / 9) * 100) + "%";
+  document.getElementById("hours").textContent = "Modules passed: " + doneMods + " of 9. All 9 modules are open. Do them in order. HQ work comes first.";
 } catch (e) {}
 </script>
 </body>
