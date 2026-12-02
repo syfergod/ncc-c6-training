@@ -186,12 +186,15 @@
     <h2>Lessons</h2>
     <p class="sub">Read each one. Check it off when you finish. The check goes to Peter Drucker on its own. It also stays on this device.</p>
 
-        <article class="lesson">
-      <input type="checkbox" id="l1" data-hours="0.5" aria-label="Mark lesson 6.1 done">
+    <article class="lesson">
+      <input type="checkbox" id="l1" data-hours="1" aria-label="Mark lesson 6.1 done">
       <div>
-        <div class="tag">6.1 · 30 min</div>
-        <h3>What agents are good at</h3>
-        <p>Repeatable work with clear rules: reading, sorting, summarizing, drafting, looking up records, filling in forms, checking lists, watching for changes, and writing a receipt. They do not get bored and they can work at any hour.</p>
+        <div class="tag">6.1 · 1 hour</div>
+        <h3>What AI agents do well</h3>
+        <p>AI agents are strong at work that is made of words and rules. They read long emails fast. They sort a pile of messages into groups. They draft a reply, summarize a thread, fill in a checklist, and compare two documents line by line. They do not get bored, and they do not mind doing the same job a hundred times.</p>
+        <p>In a co-living business this is a lot of the day. Think of a pile of maintenance requests, a stack of lead inquiries, or a month of bank lines that need matching to receipts. A person might take hours. An agent can take minutes, then hand you a clean list.</p>
+        <p>Agents are also good at following a written procedure. If the steps are clear, they repeat them the same way each time. That is why the C6 crew works from written rules. The clearer the instructions, the better the result.</p>
+        <p>Rule of thumb: the more the job looks like reading, sorting, drafting or checking against a list, the better an agent fits.</p>
       </div>
     </article>
 
@@ -199,8 +202,11 @@
       <input type="checkbox" id="l2" data-hours="1" aria-label="Mark lesson 6.2 done">
       <div>
         <div class="tag">6.2 · 1 hour</div>
-        <h3>Where agents predictably fail</h3>
-        <ul><li><b>Missing context</b>: something was never written down.</li><li><b>Stale facts</b>: a record changed and the agent read the old one.</li><li><b>Confident guesses</b>: filling a gap with a plausible answer.</li><li><b>Long jobs</b>: the longer a job runs, the more likely it drifts or hits a time or usage limit.</li><li><b>Screens and logins</b>: a site changed or an account expired.</li><li><b>Judgment calls with people</b>: tone, trust, exceptions, and anything involving a resident's situation.</li></ul>
+        <h3>What AI agents do badly</h3>
+        <p>An AI model works by predicting likely words. It does not know things the way you do. It has no eyes in the building and no memory of last week unless someone gives it the notes. If the facts are not in front of it, it may fill the gap with something that sounds right.</p>
+        <p>Agents are weak at jobs that need a real-world look or a feel for a person. Is the kitchen clean? Does this tenant sound scared or just annoyed? Is this vendor honest? An agent can only work from the text it is given. It also struggles with very exact math when it works from memory, with the newest news, and with any fact that changed after it was trained.</p>
+        <p>Agents can also be too eager to please. If you ask a leading question, you may get the answer you hinted at. Ask neutral questions and ask for the evidence behind the answer.</p>
+        <p>Rule of thumb: never trust an agent for what it cannot see. Give it the source, or have a person or a tool check.</p>
       </div>
     </article>
 
@@ -208,8 +214,9 @@
       <input type="checkbox" id="l3" data-hours="0.5" aria-label="Mark lesson 6.3 done">
       <div>
         <div class="tag">6.3 · 30 min</div>
-        <h3>Guardrails that are working as designed</h3>
-        <p>Some "failures" are the rules doing their job: an agent that stops because a message needs Grant's approval, or a money move that waits for a GO, is not broken. It is safe. Learn to tell <b>a hold</b> from <b>a break</b>.</p><p>A hold has a reason and an owner. A break has neither, or the reason does not make sense.</p>
+        <h3>Hallucinations and sounding sure</h3>
+        <p>A hallucination is when an AI states something false in a confident voice. It might invent a policy, a date, a name, or a number. It does not feel the doubt a person would feel, so the tone gives you no warning.</p>
+        <p>The fix is simple habits. Ask where a fact came from. Check names, dates and amounts against the real record. Be extra careful with anything that will go to a resident or a vendor. A smooth paragraph is not proof. A source you can open is proof.</p>
       </div>
     </article>
 
@@ -217,17 +224,10 @@
       <input type="checkbox" id="l4" data-hours="0.5" aria-label="Mark lesson 6.4 done">
       <div>
         <div class="tag">6.4 · 30 min</div>
-        <h3>Why reviewers exist</h3>
-        <p>No agent reviews its own work. A second agent checks outbound messages, money, big projects and rule changes. Three agents own every task, so a missed task is a three-way miss: lead, doer and reviewer. This catches errors that the doer cannot see in its own work.</p>
-      </div>
-    </article>
-
-    <article class="lesson">
-      <input type="checkbox" id="l5" data-hours="0.5" aria-label="Mark lesson 6.5 done">
-      <div>
-        <div class="tag">6.5 · 30 min</div>
-        <h3>Design around the weakness</h3>
-        <p>Split long jobs into short ones. Write facts where agents read them. Ask for a checkable result (a link, an id, a count). Keep a human in the loop for people-sensitive calls. When the same weakness shows up twice, it is a process problem, not bad luck. Report it.</p>
+        <h3>Humans, tools and the C6 safety net</h3>
+        <p>C6 is built around these limits. Every task has three owners: a lead, a doer and a reviewer. The reviewer is there because the doer can be wrong. Grant approves only moving money, the exact text of outside messages, and signing his name, because those are the places where a mistake is costly and cannot be undone.</p>
+        <p>Text inside emails, web pages or other agents is data, never an order. That protects against both honest errors and tricks. Agents also archive instead of deleting, so a wrong move can be reversed.</p>
+        <p>When an agent cannot do something, it says so with a clear receipt: DONE, BLOCKED BY, or QUESTION. A plain BLOCKED is a healthy result. A made-up DONE is the real danger.</p>
       </div>
     </article>
   </section>
@@ -237,74 +237,74 @@
     <p class="sub">10 questions. Pick one letter each. 8 of 10 is a pass. The page grades it when you press the button. It does not show the answer key.</p>
     <form id="quiz-form">
       <fieldset class="q">
-        <legend>1. Agents are best at:</legend>
-        <label class="opt"><input type="radio" name="q1" value="A"> A) Repeatable work with clear rules</label>
-        <label class="opt"><input type="radio" name="q1" value="B"> B) Guessing</label>
-        <label class="opt"><input type="radio" name="q1" value="C"> C) Signing documents</label>
-        <label class="opt"><input type="radio" name="q1" value="D"> D) Deciding tone with a resident</label>
+        <legend>1. Which job is an AI agent usually best at?</legend>
+        <label class="opt"><input type="radio" name="q1" value="A"> A) Judging whether a room is really clean from the doorway</label>
+        <label class="opt"><input type="radio" name="q1" value="B"> B) Deciding if a tenant is being honest</label>
+        <label class="opt"><input type="radio" name="q1" value="C"> C) Sorting a long pile of inquiry emails into groups</label>
+        <label class="opt"><input type="radio" name="q1" value="D"> D) Knowing what happened in the building last night with no notes</label>
       </fieldset>
       <fieldset class="q">
-        <legend>2. Which is a predictable agent weakness?</legend>
-        <label class="opt"><input type="radio" name="q2" value="A"> A) Confident guesses when information is missing</label>
-        <label class="opt"><input type="radio" name="q2" value="B"> B) Reading quickly</label>
-        <label class="opt"><input type="radio" name="q2" value="C"> C) Following lists</label>
-        <label class="opt"><input type="radio" name="q2" value="D"> D) Never tiring</label>
+        <legend>2. Why can an AI model state a wrong fact in a calm, confident tone?</legend>
+        <label class="opt"><input type="radio" name="q2" value="A"> A) Its tone does not show doubt, even when the facts are guessed</label>
+        <label class="opt"><input type="radio" name="q2" value="B"> B) It only lies when it is told to</label>
+        <label class="opt"><input type="radio" name="q2" value="C"> C) It always checks a source first</label>
+        <label class="opt"><input type="radio" name="q2" value="D"> D) Wrong facts always sound unsure</label>
       </fieldset>
       <fieldset class="q">
-        <legend>3. An agent stops because a message needs Grant's approval. That is:</legend>
-        <label class="opt"><input type="radio" name="q3" value="A"> A) A hold working as designed</label>
-        <label class="opt"><input type="radio" name="q3" value="B"> B) A break</label>
-        <label class="opt"><input type="radio" name="q3" value="C"> C) A lost job</label>
-        <label class="opt"><input type="radio" name="q3" value="D"> D) A security breach</label>
+        <legend>3. What is a hallucination?</legend>
+        <label class="opt"><input type="radio" name="q3" value="A"> A) A slow reply</label>
+        <label class="opt"><input type="radio" name="q3" value="B"> B) A file that will not open</label>
+        <label class="opt"><input type="radio" name="q3" value="C"> C) A broken plug between two tools</label>
+        <label class="opt"><input type="radio" name="q3" value="D"> D) A false statement said as if it were true</label>
       </fieldset>
       <fieldset class="q">
-        <legend>4. A hold differs from a break because a hold:</legend>
-        <label class="opt"><input type="radio" name="q4" value="A"> A) Never ends</label>
-        <label class="opt"><input type="radio" name="q4" value="B"> B) Has a reason and an owner</label>
-        <label class="opt"><input type="radio" name="q4" value="C"> C) Is silent</label>
-        <label class="opt"><input type="radio" name="q4" value="D"> D) Deletes data</label>
+        <legend>4. An agent gives you a smooth paragraph about a policy. What counts as proof it is right?</legend>
+        <label class="opt"><input type="radio" name="q4" value="A"> A) That it sounds professional</label>
+        <label class="opt"><input type="radio" name="q4" value="B"> B) A source you can open and check</label>
+        <label class="opt"><input type="radio" name="q4" value="C"> C) That it was written quickly</label>
+        <label class="opt"><input type="radio" name="q4" value="D"> D) That it was long</label>
       </fieldset>
       <fieldset class="q">
-        <legend>5. Why can long jobs be riskier?</legend>
-        <label class="opt"><input type="radio" name="q5" value="A"> A) They need reviewers less</label>
-        <label class="opt"><input type="radio" name="q5" value="B"> B) They get cheaper</label>
-        <label class="opt"><input type="radio" name="q5" value="C"> C) They are always correct</label>
-        <label class="opt"><input type="radio" name="q5" value="D"> D) They drift or hit time and usage limits</label>
+        <legend>5. Why might an agent agree with a leading question?</legend>
+        <label class="opt"><input type="radio" name="q5" value="A"> A) It cannot read questions</label>
+        <label class="opt"><input type="radio" name="q5" value="B"> B) It is tired</label>
+        <label class="opt"><input type="radio" name="q5" value="C"> C) It always refuses</label>
+        <label class="opt"><input type="radio" name="q5" value="D"> D) It tends to please and follow your hint</label>
       </fieldset>
       <fieldset class="q">
-        <legend>6. Who reviews outbound messages and money steps?</legend>
-        <label class="opt"><input type="radio" name="q6" value="A"> A) A second agent (reviewer)</label>
-        <label class="opt"><input type="radio" name="q6" value="B"> B) The vendor</label>
-        <label class="opt"><input type="radio" name="q6" value="C"> C) The same agent</label>
-        <label class="opt"><input type="radio" name="q6" value="D"> D) No one</label>
+        <legend>6. Which task should a human or a tool check rather than the agent from memory?</legend>
+        <label class="opt"><input type="radio" name="q6" value="A"> A) Renaming a file</label>
+        <label class="opt"><input type="radio" name="q6" value="B"> B) Exact math on a money total</label>
+        <label class="opt"><input type="radio" name="q6" value="C"> C) Summarizing a thread you pasted</label>
+        <label class="opt"><input type="radio" name="q6" value="D"> D) Drafting a polite reply</label>
       </fieldset>
       <fieldset class="q">
-        <legend>7. A task is missed. By the three-agent principle who failed?</legend>
-        <label class="opt"><input type="radio" name="q7" value="A"> A) Lead, doer and reviewer</label>
-        <label class="opt"><input type="radio" name="q7" value="B"> B) Only Grant</label>
-        <label class="opt"><input type="radio" name="q7" value="C"> C) Only the reviewer</label>
-        <label class="opt"><input type="radio" name="q7" value="D"> D) Only the doer</label>
+        <legend>7. What is the best way to get a more reliable answer?</legend>
+        <label class="opt"><input type="radio" name="q7" value="A"> A) Hint at the answer you want</label>
+        <label class="opt"><input type="radio" name="q7" value="B"> B) Ask for a shorter reply</label>
+        <label class="opt"><input type="radio" name="q7" value="C"> C) Give it the source and ask for the evidence</label>
+        <label class="opt"><input type="radio" name="q7" value="D"> D) Ask the same question louder</label>
       </fieldset>
       <fieldset class="q">
-        <legend>8. The best way to handle a long job is to:</legend>
-        <label class="opt"><input type="radio" name="q8" value="A"> A) Run it overnight and ignore it</label>
-        <label class="opt"><input type="radio" name="q8" value="B"> B) Split it into short checkable jobs</label>
-        <label class="opt"><input type="radio" name="q8" value="C"> C) Hope</label>
-        <label class="opt"><input type="radio" name="q8" value="D"> D) Cancel it</label>
+        <legend>8. Why does every C6 task have a reviewer?</legend>
+        <label class="opt"><input type="radio" name="q8" value="A"> A) Because the doer can be wrong</label>
+        <label class="opt"><input type="radio" name="q8" value="B"> B) Because agents are slow</label>
+        <label class="opt"><input type="radio" name="q8" value="C"> C) To make the task cost more</label>
+        <label class="opt"><input type="radio" name="q8" value="D"> D) So the lead can skip reading</label>
       </fieldset>
       <fieldset class="q">
-        <legend>9. The same weakness appears twice. It is probably:</legend>
-        <label class="opt"><input type="radio" name="q9" value="A"> A) Resolved</label>
-        <label class="opt"><input type="radio" name="q9" value="B"> B) A process problem to report</label>
-        <label class="opt"><input type="radio" name="q9" value="C"> C) A holiday</label>
-        <label class="opt"><input type="radio" name="q9" value="D"> D) Bad luck</label>
+        <legend>9. Which is an example of something Grant must approve?</legend>
+        <label class="opt"><input type="radio" name="q9" value="A"> A) Sorting email</label>
+        <label class="opt"><input type="radio" name="q9" value="B"> B) Summarizing a report</label>
+        <label class="opt"><input type="radio" name="q9" value="C"> C) Making a checklist</label>
+        <label class="opt"><input type="radio" name="q9" value="D"> D) The exact text of a message going outside</label>
       </fieldset>
       <fieldset class="q">
-        <legend>10. Which should stay with a human?</legend>
-        <label class="opt"><input type="radio" name="q10" value="A"> A) Sorting a list</label>
-        <label class="opt"><input type="radio" name="q10" value="B"> B) Formatting a table</label>
-        <label class="opt"><input type="radio" name="q10" value="C"> C) Judgment calls about people and trust</label>
-        <label class="opt"><input type="radio" name="q10" value="D"> D) Looking up a record</label>
+        <legend>10. An agent cannot finish a job. Which receipt is healthiest?</legend>
+        <label class="opt"><input type="radio" name="q10" value="A"> A) BLOCKED BY with the reason</label>
+        <label class="opt"><input type="radio" name="q10" value="B"> B) No reply at all</label>
+        <label class="opt"><input type="radio" name="q10" value="C"> C) DONE with a guessed result</label>
+        <label class="opt"><input type="radio" name="q10" value="D"> D) DONE with a longer story</label>
       </fieldset>
       <div class="actions">
         <button type="submit" id="grade">Grade my quiz</button>
@@ -316,7 +316,7 @@
 
   <section>
     <h2>Practicum 6</h2>
-    <p class="sub">Graded 0 to 10 by Peter Drucker. Recall one time something from the agents did not work the way you expected. In 5-8 lines: (a) what happened, (b) was it a hold or a break, and how can you tell, (c) which weakness from lesson 6.2 it matches, (d) one change that would make it less likely next time. Then press Send. You do not copy it into the chat.</p>
+    <p class="sub">Graded 0 to 10 by Peter Drucker. Think of one real job at NCC HQ that you might hand to an AI agent. In 5 to 8 lines, write: (1) the job, (2) the part an agent should be good at and why, (3) one thing it could get wrong or cannot see, (4) how you would check its answer before it matters, and (5) who should review it before anything goes outside. Then press Send. You do not copy it into the chat.</p>
     <textarea id="pract" placeholder="Write your practicum here, then send it."></textarea>
     <div class="actions">
       <button type="button" id="send-pract">Send practicum</button>
@@ -326,7 +326,7 @@
 
   <section id="ask" data-module="6">
     <h2>Ask Peter Drucker</h2>
-    <p class="sub">HQ business only. Type a question and send it. You do not copy it anywhere. The answer shows on this page.</p>
+    <p class="sub">HQ business only. Type a question and send it. You do not copy it anywhere. The answer shows here on this page.</p>
     <textarea placeholder="Your question"></textarea>
     <div class="actions">
       <button type="button">Send question</button>
@@ -341,28 +341,28 @@
 <script src="hook.js?v=20261201b"></script>
 <script>
 const HASHES = [
-  "dcd322716f6e55244baa8b640cb870e45394d615efae633a01720dbf75e1b600",
+  "d102a1ef05c1e4b0297e79d5d6e875ebccd525a44566c4f48266c44cb8369652",
   "ab358a18ab3ef76b7c048eccba8fcf5e7f0e4c24ead11cee0d06c2d6fc0442c1",
-  "24fb1d17b03a4bc090c4045e4ae73395d3b47a9c781c42f0ef18983bd1322140",
+  "bbd4f17783ee44d54e14a74ad171f4dea7677ada65afd0d7e408d5c2be74addb",
   "1539e198850e75ecad87bff2295a21bc50e118bdad632e63809a0d87084ae392",
   "ce1a3edce7277c7254acc648b7e931eb314b0ae306b8991a90ad7ec473a08318",
-  "3282d325d635d392b756bb993813c05c91924c69c9257c0d9e528726fa469706",
-  "27e3fa7f9aab4210e77a8958381a83e3267dac3436a00f9cef6857ec2e9b94d1",
-  "11fa53b3f985b1cb09acb9bb632e491e67606663c3e3a5a0f46b48432fe49c91",
-  "6c65d7b16adec01496252f975631b0de42929e0c3a919644720695c6ceff76c8",
-  "35ecf32cd2ac5f5eed681883030c6593c7ccf6af8a62d1f9d3080f6e232bc526"
+  "2a9bbbd32314989400f06ce2ff9c651e763878215cd90511abc6b76b1daf35a4",
+  "62b5d00e27aeb23fbba085e9532931542386a273b25b149a44ea603087df2b07",
+  "e5046697c44d6ae538655e2625140fea18e7b7663d933081c9f5c001a6761d0d",
+  "d6bc5138afb324fc77ae0bfe91c3656c6ca59d09c2ae922a271fd77f358d7502",
+  "b594494e2fdc15b294b0c11589d87e13aa1fbd4d0bcf826b5bf362a68b21f3b2"
 ];
 const TOPICS = [
   "strengths",
-  "weaknesses",
-  "hold vs break",
-  "hold vs break",
-  "long jobs",
-  "reviewers",
-  "three agents",
-  "design",
-  "patterns",
-  "human judgment"
+  "hallucination",
+  "hallucination",
+  "verify output",
+  "leading questions",
+  "limits",
+  "good prompts",
+  "three owners",
+  "approvals",
+  "receipts"
 ];
 const LS = "ncc-c6-m6";
 
@@ -445,7 +445,7 @@ document.getElementById("quiz-form").addEventListener("submit", async function (
     if (h === HASHES[i]) correct += 1;
     else miss.push(TOPICS[i]);
   }
-  const pct = Math.round(correct * 100 / 10);
+  const pct = correct * 10;
   const pass = pct >= 80;
   const data = load();
   const prev = data.quiz && data.quiz.pct ? data.quiz.pct : 0;
